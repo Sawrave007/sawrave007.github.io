@@ -34,17 +34,30 @@
 <div class="cd rv"><span class="ic">In</span><small>LinkedIn</small><a href="https://linkedin.com/in/sawrave-ahmed007" target="_blank" rel="noopener">sawrave-ahmed007</a></div></div></section>
 <footer>Built by Sawrave Ahmed · Dhaka, Bangladesh · 2026</footer>
 
+<script src="icons.js"></script>
 <script>
-// s = Simple Icons slug (brand logo), e = emoji fallback. A failed logo falls back to a diamond.
-const S=[['Languages',[['Python',{s:'python'}],['SQL',{e:'🗃️'}],['JavaScript',{s:'javascript'}]]],
-['Databases',[['PostgreSQL',{s:'postgresql'}],['SQL Server',{s:'microsoftsqlserver'}],['MySQL',{s:'mysql'}],['MongoDB',{s:'mongodb'}]]],
-['Frameworks & Libraries',[['Pandas',{s:'pandas'}],['Seaborn',{e:'📊'}],['Scikit-learn',{s:'scikitlearn'}],['BeautifulSoup',{e:'🍜'}],['Requests',{e:'🌐'}],['FastAPI',{s:'fastapi'}],['PySpark',{s:'apachespark'}]]],
-['Data Engineering',[['ETL',{e:'⚙️'}],['Data Cleaning & EDA',{e:'🧹'}],['Data Modeling',{e:'🧩'}],['Star Schema',{e:'⭐'}],['Medallion Architecture',{e:'🥇'}]]],
-['Data Visualization & BI',[['Power BI (DAX)',{s:'powerbi'}],['Tableau',{s:'tableau'}],['Excel',{s:'microsoftexcel'}]]],
-['APIs & Automation',[['REST APIs',{e:'🔌'}],['Python Scripting',{s:'python'}],['Web Scraping',{e:'🕸️'}],['Regex',{e:'🔎'}]]],
-['Tools & Platforms',[['Docker',{s:'docker'}],['Databricks',{s:'databricks'}],['Supabase',{s:'supabase'}],['Jupyter Notebook',{s:'jupyter'}],['VS Code',{e:'🧑‍💻'}],['GitHub',{s:'github'}]]]];
-const item=([n,o])=>`<div class="si"><i>${o.s?`<img src="https://cdn.simpleicons.org/${o.s}" alt="" loading="lazy" onerror="this.parentNode.textContent='◆'">`:o.e}</i>${n}</div>`;
-document.getElementById('sk').innerHTML=S.map(([t,a],i)=>{const set=a.map(item).join('');
- return `<div class="sc rv"><h3>${t}</h3><div class="mq"><div class="tr" style="--d:${i%2?'rtl':'ltr'};--t:${a.length*4}s">${set}${`<span style="display:contents" class="dup">${set}</span>`.repeat(5)}</div></div></div>`}).join('');
+// Each skill points at a key in icons.js. Brand logos come from the Devicon / Simple Icons packages and are
+// embedded in the page; skills with no official logo there use a generic Lucide symbol instead.
+const S=[['Languages',[['Python','python'],['SQL','sql'],['JavaScript','javascript']]],
+['Databases',[['PostgreSQL','postgresql'],['SQL Server','sqlserver'],['MySQL','mysql'],['MongoDB','mongodb']]],
+['Frameworks & Libraries',[['Pandas','pandas'],['Seaborn','seaborn'],['Scikit-learn','sklearn'],['BeautifulSoup','soup'],['Requests','requests'],['FastAPI','fastapi'],['PySpark','spark']]],
+['Data Engineering',[['ETL','etl'],['Data Cleaning & EDA','clean'],['Data Modeling','model'],['Star Schema','star'],['Medallion Architecture','medallion']]],
+['Data Visualization & BI',[['Power BI (DAX)','powerbi'],['Tableau','tableau'],['Excel','excel']]],
+['APIs & Automation',[['REST APIs','rest'],['Python Scripting','python'],['Web Scraping','scrape'],['Regex','regex']]],
+['Tools & Platforms',[['Docker','docker'],['Databricks','databricks'],['Supabase','supabase'],['Jupyter Notebook','jupyter'],['VS Code','vscode'],['GitHub','github']]]];
+const SPEED=37; // px per second, same for every row
+const item=([n,k])=>`<div class="si"><i><img src="${window.ICONS[k]||''}" alt="" width="17" height="17"></i>${n}</div>`;
+document.getElementById('sk').innerHTML=S.map(([t,a],i)=>`<div class="sc rv"><h3>${t}</h3><div class="mq"><div class="tr" style="--dir:${i%2?'reverse':'normal'}"><div class="set">${a.map(item).join('')}</div></div></div></div>`).join('');
+// Measure one set, repeat it just enough to cover the row, and slide by exactly one set width so the loop is seamless.
+function layoutRows(){document.querySelectorAll('.mq').forEach(mq=>{
+ const tr=mq.firstElementChild,first=tr.querySelector('.set');
+ tr.querySelectorAll('.dup').forEach(d=>d.remove());first.style.width='';
+ const w=Math.ceil(first.getBoundingClientRect().width);first.style.width=w+'px';
+ const copies=Math.max(1,Math.ceil(mq.clientWidth/w));
+ for(let c=0;c<copies;c++){const d=first.cloneNode(true);d.classList.add('dup');d.setAttribute('aria-hidden','true');tr.appendChild(d)}
+ tr.style.setProperty('--w',w+'px');tr.style.setProperty('--t',(w/SPEED).toFixed(2)+'s')})}
+layoutRows();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutRows);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layoutRows,150)});
 </script>
 <script src="app.js"></script></body></html>
