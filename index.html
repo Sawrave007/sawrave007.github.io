@@ -1,337 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sawrave Ahmed — Data Engineering | BI & Analytics</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: rgb(11, 11, 11);
-    --bg-soft: rgb(25, 19, 19);
-    --bg-card: rgb(18, 18, 18);
-    --border: rgba(255,255,255,0.1);
-    --accent: #00ffee;
-    --accent-light: rgba(0,255,238,0.1);
-    --accent-mid: rgba(0,255,238,0.35);
-    --text: #ffffff;
-    --muted: rgb(193, 180, 180);
-    --muted-light: silver;
-    --tag-bg: rgb(25, 25, 25);
-    --shadow: 0 4px 10px rgba(255,255,255,0.08);
-    --shadow-hover: 0 4px 20px rgba(0,255,238,0.15);
-    --font: 'Poppins', serif;
-    --radius: 14px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px; font-weight: 450; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  nav { position: sticky; top: 0; z-index: 1000; background: var(--bg-soft); box-shadow: 0 4px 10px rgba(255,255,255,0.2); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .nav-logo { font-size: 1.4rem; font-weight: 750; color: silver; letter-spacing: 0.2rem; }
-  .nav-logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
-  .nav-links a { font-size: 1rem; font-weight: 650; color: var(--muted); transition: all 0.3s ease; }
-  .nav-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.5rem; }
-  .hero { max-width: 960px; margin: 0 auto; padding: 120px 5% 100px; display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; text-align: left; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; }
-  .hero-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .hero-role { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 14px; letter-spacing: 0.1rem; }
-  .hero h1 { font-size: 3.5rem; font-weight: 700; color: var(--text); line-height: 1.1; letter-spacing: 0.3rem; margin-bottom: 16px; transition: font-size 0.3s ease; }
-  .hero h1 span { color: var(--accent); }
-  .hero h1:hover { font-size: 3.8rem; }
-  .hero-sub { font-size: 1rem; color: var(--muted); margin-bottom: 32px; font-weight: 400; line-height: 1.8; max-width: 500px; }
-  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 8px; font-size: 0.9rem; font-weight: 650; font-family: var(--font); cursor: pointer; border: none; transition: all 0.3s ease; text-decoration: none; letter-spacing: 0.05rem; }
-  .btn-primary { background: var(--accent); color: rgb(11,11,11); }
-  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); text-decoration: none; }
-  .btn-ghost { background: transparent; color: var(--text); border: 1.5px solid var(--muted); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); text-decoration: none; }
-  .hero-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 160px; height: 160px; border-radius: 50%; background: var(--accent-light); border: 2px solid var(--accent-mid); text-align: center; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,255,238,0.2); }
-  .hero-badge-num { font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
-  .hero-badge-label { font-size: 0.68rem; font-weight: 600; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .stats { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 5%; display: flex; justify-content: center; box-shadow: 0 4px 10px rgba(255,255,255,0.05); }
-  .stat { text-align: center; padding: 0 48px; border-right: 1px solid var(--border); }
-  .stat:last-child { border-right: none; }
-  .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
-  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-weight: 500; letter-spacing: 0.05rem; }
-  .section { max-width: 960px; margin: 0 auto; padding: 80px 5%; }
-  .section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .section-title { font-size: 2rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1rem; margin-bottom: 36px; }
-  .projects-grid { display: grid; gap: 16px; }
-  .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 30px; transition: all 0.3s ease; box-shadow: var(--shadow); }
-  .project-card:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
-  .project-card.featured { border-color: var(--accent-mid); background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0,255,238,0.04) 100%); }
-  .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px; }
-  .project-name { font-size: 1rem; font-weight: 700; color: var(--text); }
-  .project-badge { font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: var(--accent-light); color: var(--accent); white-space: nowrap; flex-shrink: 0; border: 1px solid var(--accent-mid); }
-  .project-stack { font-size: 0.8rem; color: var(--muted); font-style: italic; margin-bottom: 12px; }
-  .project-bullets { padding-left: 18px; margin-bottom: 16px; }
-  .project-bullets li { font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; line-height: 1.6; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .tag { font-size: 0.73rem; padding: 3px 10px; border-radius: 6px; background: var(--tag-bg); color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
-  .project-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.83rem; font-weight: 650; color: var(--accent); transition: all 0.3s ease; }
-  .project-link:hover { text-decoration: underline; letter-spacing: 0.05rem; }
-  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); transition: all 0.3s ease; }
-  .skill-card:hover { border-color: var(--accent-mid); box-shadow: var(--shadow-hover); }
-  .skill-cat { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-  .skill-items { display: flex; flex-wrap: wrap; gap: 7px; }
-  .skill-item { font-size: 0.83rem; padding: 4px 12px; border-radius: 6px; background: var(--tag-bg); color: var(--text); border: 1px solid var(--border); font-weight: 500; transition: border-color 0.3s ease; }
-  .skill-item:hover { border-color: var(--accent); color: var(--accent); }
-  .research-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow); transition: all 0.3s ease; }
-  .research-card:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); }
-  .research-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .research-title { font-size: 1rem; font-weight: 700; color: var(--text); }
-  .research-date { font-size: 0.83rem; color: var(--muted); }
-  .research-sub { font-size: 0.83rem; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
-  .research-bullets { padding-left: 18px; }
-  .research-bullets li { font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; line-height: 1.6; }
-  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .cert-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 5px; transition: all 0.3s ease; }
-  .cert-card:hover { border-color: var(--accent-mid); box-shadow: var(--shadow-hover); }
-  .cert-name { font-size: 0.95rem; font-weight: 700; color: var(--text); }
-  .cert-issuer { font-size: 0.83rem; color: var(--accent); font-weight: 500; }
-  .cert-date { font-size: 0.75rem; color: var(--muted); }
-  .cert-link { font-size: 0.83rem; margin-top: 6px; font-weight: 650; color: var(--accent); }
-  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .contact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; text-align: center; box-shadow: var(--shadow); transition: all 0.3s ease; }
-  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-  .contact-icon { font-size: 1.5rem; margin-bottom: 10px; color: var(--accent); }
-  .contact-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 5px; }
-  .contact-value { font-size: 0.88rem; font-weight: 600; color: var(--text); }
-  .contact-value a { color: var(--text); transition: color 0.3s ease; }
-  .contact-value a:hover { color: var(--accent); text-decoration: none; }
-  .divider { border: none; border-top: 1px solid var(--border); margin: 0 5%; }
-  footer { text-align: center; padding: 32px 5%; font-size: 0.83rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--bg-soft); letter-spacing: 0.05rem; }
-  @media (max-width: 640px) {
-    .hero { grid-template-columns: 1fr; padding: 60px 5% 50px; gap: 30px; }
-    .hero h1 { font-size: 2.5rem; }
-    .hero h1:hover { font-size: 2.7rem; }
-    .hero-badge { width: 120px; height: 120px; margin: 0 auto; }
-    .hero-badge-num { font-size: 2rem; }
-    .stats { flex-wrap: wrap; }
-    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 16px 24px; width: 50%; }
-    .stat:last-child { border-bottom: none; width: 100%; }
-    .skills-grid, .certs-grid, .contact-grid { grid-template-columns: 1fr; }
-    .nav-links { gap: 14px; }
-    .nav-links a { font-size: 0.85rem; }
-    .project-top { flex-direction: column; gap: 8px; }
-  }
-</style>
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="logo">Sawrave<span>.</span></div><ul class="links">
+<li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#research">Research</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<header class="hero"><div>
+<div class="eyebrow">Available for opportunities</div>
+<div class="role">Data Engineering &nbsp;|&nbsp; BI & Analytics</div>
+<h1>Hi, I'm<br><span>Sawrave Ahmed</span></h1>
+<p class="sub">CS graduate specializing in data engineering and analytics, with project-based experience in data warehousing, ETL pipelines, data modeling, and BI dashboards using SQL, Python, and Power BI. Focused on building reliable data solutions that turn raw data into actionable business insights.</p>
+<div class="btns"><a class="btn p" href="https://github.com/Sawrave007" target="_blank" rel="noopener">View GitHub</a><a class="btn" href="https://linkedin.com/in/sawrave-ahmed007" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="mailto:sawraveahmed007@gmail.com">Email Me</a></div></div>
+<div class="badge"><b id="cnt">9</b><small>Projects<br>Built</small></div></header>
+<div class="stats"><div class="stat"><b>CS</b><span>BRAC University</span></div><div class="stat"><b>3.63</b><span>CGPA / 4.00</span></div><div class="stat"><b>2</b><span>Certifications</span></div></div>
 
-<nav>
-  <div class="nav-logo">Sawrave<span>.</span></div>
-  <ul class="nav-links">
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<section class="sec" id="skills"><div class="ey">Expertise</div><div class="st">Technical Skills</div><div class="sk" id="sk"></div></section><hr>
 
-<div class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">Available for opportunities</div>
-    <div class="hero-role">Data Engineering &nbsp;|&nbsp; BI & Analytics</div>
-    <h1>Hi, I'm<br><span>Sawrave Ahmed</span></h1>
-    <p class="hero-sub">CS graduate specializing in data engineering and analytics, with project-based experience in data warehousing, ETL pipelines, data modeling, and BI dashboards using SQL, Python, and Power BI. Focused on building reliable data solutions that turn raw data into actionable business insights.</p>
-    <div class="hero-btns">
-      <a href="https://github.com/Sawrave007" class="btn btn-primary" target="_blank">View GitHub</a>
-      <a href="https://linkedin.com/in/sawrave-ahmed007" class="btn btn-ghost" target="_blank">LinkedIn</a>
-      <a href="mailto:sawraveahmed007@gmail.com" class="btn btn-ghost">Email Me</a>
-    </div>
-  </div>
-  <div class="hero-badge">
-    <div class="hero-badge-num">9</div>
-    <div class="hero-badge-label">Projects<br>Built</div>
-  </div>
-</div>
+<section class="sec" id="projects"><div class="ey">Portfolio</div><div class="st">Projects</div>
+<div class="stack" id="stack"></div>
+<div class="more"><a class="btn p" href="projects.html">View all projects →</a></div></section><hr>
 
-<div class="stats">
-  <div class="stat"><div class="stat-num">CS</div><div class="stat-label">BRAC University</div></div>
-  <div class="stat"><div class="stat-num">3.63</div><div class="stat-label">CGPA / 4.00</div></div>
-  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Certifications</div></div>
-</div>
+<section class="sec" id="certifications"><div class="ey">Credentials</div><div class="st">Certifications</div><div class="cg">
+<div class="cd rv"><b>Data Literacy Professional</b><span class="i">DataCamp</span><small>April 2026</small><a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/7fd23f4f33ff40ac9ae09f08b59f6673bf8e2f2a" target="_blank" rel="noopener">View Certificate →</a></div>
+<div class="cd rv"><b>SQL Fundamentals</b><span class="i">DataCamp</span><small>August 2026</small><a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/3e4294e1e4a81a0926e9be7f06735413211a5ae0" target="_blank" rel="noopener">View Certificate →</a></div></div></section><hr>
 
-<div class="section" id="projects">
-  <div class="section-eyebrow">Portfolio</div>
-  <div class="section-title">Projects</div>
-  <div class="projects-grid">
+<section class="sec" id="research"><div class="ey">Academic</div><div class="st">Research</div>
+<div class="cd rs rv"><div class="row"><b>Network Penetration Testing Using Reinforcement Learning</b><small>2025</small></div><span class="i">Undergraduate Thesis — BRAC University</span>
+<ul><li>Designed a Hierarchical Reinforcement Learning (Feudal Manager-Worker) agent and a dynamic scenario generator extending the NASimEmu simulator, automating multi-stage network attack planning across randomized, noisy environments (12 subnets, 80+ hosts).</li><li>Achieved 95–100% policy generalization retention on unseen network topologies.</li></ul></div></section><hr>
 
-    <div class="project-card featured">
-      <div class="project-top"><div class="project-name">Data Warehouse & Analytics — Medallion Architecture</div><span class="project-badge">Featured</span></div>
-      <div class="project-stack">SQL Server · ETL · Data Modeling · Star Schema · Power BI</div>
-      <ul class="project-bullets">
-        <li>Designed and built a modern data warehouse using Medallion Architecture (Bronze, Silver, Gold layers) on SQL Server, integrating ERP and CRM-style source data through structured ETL pipelines.</li>
-        <li>Gold layer modeled into a Star Schema with fact and dimension tables optimized for analytical queries.</li>
-        <li>Connected Gold layer to Power BI via live SQL Server connection, building an interactive dashboard covering revenue trends, customer segments, and product performance.</li>
-      </ul>
-      <div class="tags"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">ETL</span><span class="tag">Star Schema</span><span class="tag">Power BI</span><span class="tag">Medallion Architecture</span></div>
-      <a href="https://github.com/Sawrave007/sql-data-warehouse-project" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Healthcare Claims & RCM Data Quality Analytics</div><span class="project-badge">Data Quality</span></div>
-      <div class="project-stack">PostgreSQL · SQL · Python · Power BI · Excel</div>
-      <ul class="project-bullets">
-        <li>Built a Bronze/Silver/Gold PostgreSQL pipeline validating claims against CMS ICD-10-CM and CPT/HCPCS reference data, surfacing 77.2% claim status–outcome inconsistency and a 63% diagnosis code match rate.</li>
-        <li>Established a documented RCM KPI and data-quality QA framework, then investigated denial patterns by reason, insurance type, procedure, and time.</li>
-        <li>Delivered SQL analytical views, a Power BI dashboard, and an Excel reconciliation workbook to operationalize the findings.</li>
-      </ul>
-      <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Excel</span></div>
-      <a href="https://github.com/Sawrave007/Healthcare-Project" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Library Management System: ETL Pipeline</div><span class="project-badge">ETL</span></div>
-      <div class="project-stack">Python · Pandas · SQL Server · T-SQL</div>
-      <ul class="project-bullets">
-        <li>Built a reusable Python ingestion pipeline to load raw CSV files into SQL Server staging schema, then migrated into a structured final schema with correct data types, primary and foreign keys.</li>
-        <li>Pipeline handles new data without code changes — production-ready design.</li>
-      </ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SQL Server</span><span class="tag">T-SQL</span></div>
-      <a href="https://github.com/Sawrave007/Library-Management-System" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Pharmaceutical Sales MIS Dashboard</div><span class="project-badge">MIS</span></div>
-      <div class="project-stack">Excel · SQL Server · Power BI</div>
-      <ul class="project-bullets">
-        <li>Built an end-to-end pharmaceutical sales MIS pipeline, cleaning and validating 2,000 invoice-line records in Excel and loading them into SQL Server using BULK INSERT.</li>
-        <li>Developed T-SQL for data validation, KPI reporting, ABC product analysis, and monthly sales trends across 10 products, 5 territories, and 8 distributors.</li>
-        <li>Designed a Power BI dashboard using a star schema to analyze net sales, returns, product performance, and territory trends.</li>
-      </ul>
-      <div class="tags"><span class="tag">Excel</span><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Power BI</span><span class="tag">Star Schema</span></div>
-      <a href="https://github.com/Sawrave007/Pharmaceutical-Sales-Inventory-MIS-Dashboard" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Customer Churn & Lifetime Value Prediction</div><span class="project-badge">ML</span></div>
-      <div class="project-stack">Python · Pandas · Scikit-learn · Matplotlib · Seaborn</div>
-      <ul class="project-bullets">
-        <li>Analyzed 500,000+ e-commerce transactions, engineered 10+ customer-level features, and performed customer segmentation, CLV estimation, and churn prediction using Python and Scikit-learn.</li>
-        <li>Applied IQR-based outlier handling and StandardScaler normalization to ensure model reliability.</li>
-      </ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">EDA</span><span class="tag">ML</span></div>
-      <a href="https://github.com/Sawrave007/Data-Science-Project" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Airbnb Market Analysis — Tableau Dashboard</div><span class="project-badge">BI</span></div>
-      <div class="project-stack">Tableau · Data Visualization · Exploratory Analysis</div>
-      <ul class="project-bullets">
-        <li>Analyzed 2016 Airbnb listings data to uncover pricing trends, availability patterns, and revenue insights across property types and locations, presented through an interactive Tableau dashboard.</li>
-      </ul>
-      <div class="tags"><span class="tag">Tableau</span><span class="tag">Visualization</span><span class="tag">EDA</span></div>
-      <a href="https://github.com/Sawrave007/Tableu-Project" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Web Scraping — Wikipedia Largest Companies</div><span class="project-badge">Scraping</span></div>
-      <div class="project-stack">Python · BeautifulSoup · Requests · Pandas</div>
-      <ul class="project-bullets">
-        <li>Scraped Wikipedia's largest companies by revenue table, resolving a 403 error with custom headers and handling HTML rowspan logic to build a clean pandas DataFrame.</li>
-      </ul>
-      <div class="tags"><span class="tag">BeautifulSoup</span><span class="tag">Requests</span><span class="tag">Pandas</span></div>
-      <a href="https://github.com/Sawrave007/web_scraping_python" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Retail Sales Analysis</div><span class="project-badge">SQL</span></div>
-      <div class="project-stack">SQL Server · T-SQL · Window Functions</div>
-      <ul class="project-bullets">
-        <li>Designed a retail sales database, cleaned 2,000+ transactions, and answered key business questions on revenue, customer behavior, and category performance using window functions and aggregations.</li>
-      </ul>
-      <div class="tags"><span class="tag">T-SQL</span><span class="tag">Window Functions</span><span class="tag">EDA</span></div>
-      <a href="https://github.com/Sawrave007/SQL_RetailSales" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-top"><div class="project-name">Car Price Prediction Model</div><span class="project-badge">ML</span></div>
-      <div class="project-stack">Python · Pandas · Scikit-learn · Regression</div>
-      <ul class="project-bullets">
-        <li>Built regression models to predict used car prices with end-to-end preprocessing including encoding, feature selection, and evaluation using RMSE and R².</li>
-      </ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Regression</span><span class="tag">Scikit-learn</span></div>
-      <a href="https://github.com/Sawrave007" class="project-link" target="_blank">→ View on GitHub</a>
-    </div>
-
-  </div>
-</div>
-
-<hr class="divider">
-
-<div class="section" id="skills">
-  <div class="section-eyebrow">Expertise</div>
-  <div class="section-title">Technical Skills</div>
-  <div class="skills-grid">
-    <div class="skill-card"><div class="skill-cat">Languages</div><div class="skill-items"><span class="skill-item">Python</span><span class="skill-item">SQL</span><span class="skill-item">JavaScript</span></div></div>
-    <div class="skill-card"><div class="skill-cat">Databases</div><div class="skill-items"><span class="skill-item">PostgreSQL</span><span class="skill-item">SQL Server</span><span class="skill-item">MySQL</span><span class="skill-item">MongoDB</span></div></div>
-    <div class="skill-card"><div class="skill-cat">Frameworks & Libraries</div><div class="skill-items"><span class="skill-item">Pandas</span><span class="skill-item">Seaborn</span><span class="skill-item">Scikit-learn</span><span class="skill-item">BeautifulSoup</span><span class="skill-item">Requests</span><span class="skill-item">FastAPI</span><span class="skill-item">PySpark</span></div></div>
-    <div class="skill-card"><div class="skill-cat">Data Engineering</div><div class="skill-items"><span class="skill-item">ETL</span><span class="skill-item">Data Cleaning & EDA</span><span class="skill-item">Data Modeling</span><span class="skill-item">Star Schema</span><span class="skill-item">Medallion Architecture</span></div></div>
-    <div class="skill-card"><div class="skill-cat">Data Visualization & BI</div><div class="skill-items"><span class="skill-item">Power BI (DAX)</span><span class="skill-item">Tableau</span><span class="skill-item">Excel</span></div></div>
-    <div class="skill-card"><div class="skill-cat">APIs & Automation</div><div class="skill-items"><span class="skill-item">REST APIs</span><span class="skill-item">Python Scripting</span><span class="skill-item">Web Scraping</span><span class="skill-item">Regex</span></div></div>
-    <div class="skill-card" style="grid-column: 1 / -1;"><div class="skill-cat">Tools & Platforms</div><div class="skill-items"><span class="skill-item">Docker</span><span class="skill-item">Databricks</span><span class="skill-item">Supabase</span><span class="skill-item">Jupyter Notebook</span><span class="skill-item">VS Code</span><span class="skill-item">GitHub</span></div></div>
-  </div>
-</div>
-
-<hr class="divider">
-
-<div class="section" id="research">
-  <div class="section-eyebrow">Academic</div>
-  <div class="section-title">Research</div>
-  <div class="research-card">
-    <div class="research-top">
-      <div class="research-title">Network Penetration Testing Using Reinforcement Learning</div>
-      <div class="research-date">2025</div>
-    </div>
-    <div class="research-sub">Undergraduate Thesis — BRAC University</div>
-    <ul class="research-bullets">
-      <li>Designed a Hierarchical Reinforcement Learning (Feudal Manager-Worker) agent and a dynamic scenario generator extending the NASimEmu simulator, automating multi-stage network attack planning across randomized, noisy environments (12 subnets, 80+ hosts).</li>
-      <li>Achieved 95–100% policy generalization retention on unseen network topologies.</li>
-    </ul>
-  </div>
-</div>
-
-<hr class="divider">
-
-<div class="section" id="certifications">
-  <div class="section-eyebrow">Credentials</div>
-  <div class="section-title">Certifications</div>
-  <div class="certs-grid">
-    <div class="cert-card">
-      <div class="cert-name">Data Literacy Professional</div>
-      <div class="cert-issuer">DataCamp</div>
-      <div class="cert-date">April 2026</div>
-      <a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/7fd23f4f33ff40ac9ae09f08b59f6673bf8e2f2a" class="cert-link" target="_blank">View Certificate →</a>
-    </div>
-    <div class="cert-card">
-      <div class="cert-name">SQL Fundamentals</div>
-      <div class="cert-issuer">DataCamp</div>
-      <div class="cert-date">August 2026</div>
-      <a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/3e4294e1e4a81a0926e9be7f06735413211a5ae0" class="cert-link" target="_blank">View Certificate →</a>
-    </div>
-  </div>
-</div>
-
-<hr class="divider">
-
-<div class="section" id="contact">
-  <div class="section-eyebrow">Get In Touch</div>
-  <div class="section-title">Contact</div>
-  <div class="contact-grid">
-    <div class="contact-card"><div class="contact-icon">✉</div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:sawraveahmed007@gmail.com">sawraveahmed007@gmail.com</a></div></div>
-    <div class="contact-card"><div class="contact-icon">⌥</div><div class="contact-label">GitHub</div><div class="contact-value"><a href="https://github.com/Sawrave007" target="_blank">github.com/Sawrave007</a></div></div>
-    <div class="contact-card"><div class="contact-icon">In</div><div class="contact-label">LinkedIn</div><div class="contact-value"><a href="https://linkedin.com/in/sawrave-ahmed007" target="_blank">sawrave-ahmed007</a></div></div>
-  </div>
-</div>
-
+<section class="sec" id="contact"><div class="ey">Get In Touch</div><div class="st">Contact</div><div class="ct">
+<div class="cd rv"><span class="ic">✉</span><small>Email</small><a href="mailto:sawraveahmed007@gmail.com">sawraveahmed007@gmail.com</a></div>
+<div class="cd rv"><span class="ic">⌥</span><small>GitHub</small><a href="https://github.com/Sawrave007" target="_blank" rel="noopener">github.com/Sawrave007</a></div>
+<div class="cd rv"><span class="ic">In</span><small>LinkedIn</small><a href="https://linkedin.com/in/sawrave-ahmed007" target="_blank" rel="noopener">sawrave-ahmed007</a></div></div></section>
 <footer>Built by Sawrave Ahmed · Dhaka, Bangladesh · 2026</footer>
 
-</body>
-</html>
+<script>
+// s = Simple Icons slug (brand logo), e = emoji fallback. A failed logo falls back to a diamond.
+const S=[['Languages',[['Python',{s:'python'}],['SQL',{e:'🗃️'}],['JavaScript',{s:'javascript'}]]],
+['Databases',[['PostgreSQL',{s:'postgresql'}],['SQL Server',{s:'microsoftsqlserver'}],['MySQL',{s:'mysql'}],['MongoDB',{s:'mongodb'}]]],
+['Frameworks & Libraries',[['Pandas',{s:'pandas'}],['Seaborn',{e:'📊'}],['Scikit-learn',{s:'scikitlearn'}],['BeautifulSoup',{e:'🍜'}],['Requests',{e:'🌐'}],['FastAPI',{s:'fastapi'}],['PySpark',{s:'apachespark'}]]],
+['Data Engineering',[['ETL',{e:'⚙️'}],['Data Cleaning & EDA',{e:'🧹'}],['Data Modeling',{e:'🧩'}],['Star Schema',{e:'⭐'}],['Medallion Architecture',{e:'🥇'}]]],
+['Data Visualization & BI',[['Power BI (DAX)',{s:'powerbi'}],['Tableau',{s:'tableau'}],['Excel',{s:'microsoftexcel'}]]],
+['APIs & Automation',[['REST APIs',{e:'🔌'}],['Python Scripting',{s:'python'}],['Web Scraping',{e:'🕸️'}],['Regex',{e:'🔎'}]]],
+['Tools & Platforms',[['Docker',{s:'docker'}],['Databricks',{s:'databricks'}],['Supabase',{s:'supabase'}],['Jupyter Notebook',{s:'jupyter'}],['VS Code',{e:'🧑‍💻'}],['GitHub',{s:'github'}]]]];
+const item=([n,o])=>`<div class="si"><i>${o.s?`<img src="https://cdn.simpleicons.org/${o.s}" alt="" loading="lazy" onerror="this.parentNode.textContent='◆'">`:o.e}</i>${n}</div>`;
+document.getElementById('sk').innerHTML=S.map(([t,a],i)=>{const set=a.map(item).join('');
+ return `<div class="sc rv"><h3>${t}</h3><div class="mq"><div class="tr" style="--d:${i%2?'rtl':'ltr'};--t:${a.length*4}s">${set}${`<span style="display:contents" class="dup">${set}</span>`.repeat(5)}</div></div></div>`}).join('');
+</script>
+<script src="app.js"></script></body></html>
