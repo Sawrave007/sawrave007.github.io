@@ -28,8 +28,7 @@ const P=[
  t:['Python','Regression','Scikit-learn'],u:'https://github.com/Sawrave007'}];
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
 const st=document.getElementById('stack');
-if(st){st.innerHTML=P.slice(0,5).map((p,i)=>`<article class="pc${i?'':' f'}" style="--i:${i}"><div class="pt"><div class="pn">${p.n}</div><span class="bd">${p.b}</span></div><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul><div class="tg">${p.t.map(x=>`<span>${x}</span>`).join('')}</div><a href="${p.u}" target="_blank" rel="noopener">→ View on GitHub</a></article>`).join('');
- document.getElementById('cnt').textContent=P.length}
+if(st){st.innerHTML=P.slice(0,5).map((p,i)=>`<article class="pc${i?'':' f'}" style="--i:${i}"><div class="pt"><div class="pn">${p.n}</div><span class="bd">${p.b}</span></div><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul><div class="tg">${p.t.map(x=>`<span>${x}</span>`).join('')}</div><a href="${p.u}" target="_blank" rel="noopener">→ View on GitHub</a></article>`).join('');}
 const ls=document.getElementById('list');
 if(ls)ls.innerHTML=P.map((p,i)=>`<div class="row2"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h2>${p.n}</h2><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul></div><a class="go" href="${p.u}" target="_blank" rel="noopener">GitHub ↗</a></div>`).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
