@@ -38,3 +38,9 @@ const nv=document.querySelector('nav'),mb=document.querySelector('.menu');
 if(nv&&mb){mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
  nv.querySelectorAll('.links a').forEach(l=>l.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
  addEventListener('keydown',e=>{if(e.key==='Escape')nv.classList.remove('open')})}
+
+const th=document.querySelector('.theme');
+if(th){const root=document.documentElement;
+ const sync=()=>{const l=root.dataset.theme==='light';th.setAttribute('aria-checked',String(!l));th.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode')};
+ sync();
+ th.addEventListener('click',()=>{const n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}sync()})}
