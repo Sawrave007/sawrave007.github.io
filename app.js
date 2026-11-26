@@ -33,3 +33,8 @@ const ls=document.getElementById('list');
 if(ls)ls.innerHTML=P.map((p,i)=>`<div class="row2"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h2>${p.n}</h2><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul></div><a class="go" href="${p.u}" target="_blank" rel="noopener">GitHub ↗</a></div>`).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+const nv=document.querySelector('nav'),mb=document.querySelector('.menu');
+if(nv&&mb){mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ nv.querySelectorAll('.links a').forEach(l=>l.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+ addEventListener('keydown',e=>{if(e.key==='Escape')nv.classList.remove('open')})}
