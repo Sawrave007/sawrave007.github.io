@@ -27,10 +27,37 @@ const P=[
  l:['Built regression models to predict used car prices with end-to-end preprocessing including encoding, feature selection, and evaluation using RMSE and R².'],
  t:['Python','Regression','Scikit-learn'],u:'https://github.com/Sawrave007'}];
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+// Featured projects: a horizontal carousel you can swipe or scroll both ways, ending in a "view all" card.
 const st=document.getElementById('stack');
-if(st){st.innerHTML=P.slice(0,5).map((p,i)=>`<article class="pc${i?'':' f'}" style="--i:${i}"><div class="pt"><div class="pn">${p.n}</div><span class="bd">${p.b}</span></div><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul><div class="tg">${p.t.map(x=>`<span>${x}</span>`).join('')}</div><a href="${p.u}" target="_blank" rel="noopener">→ View on GitHub</a></article>`).join('');}
+if(st){
+ st.innerHTML=P.slice(0,5).map((p,i)=>`<article class="pc${i?'':' f'}"><div class="pt"><div class="pn">${p.n}</div><span class="bd">${p.b}</span></div><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul><div class="tg">${p.t.map(x=>`<span>${x}</span>`).join('')}</div><a href="${p.u}" target="_blank" rel="noopener noreferrer">→ View on GitHub</a></article>`).join('')
+  +`<article class="pc all"><b>${P.length-5} more projects</b><p>Web scraping, SQL analysis, Tableau and machine learning work.</p><a class="btn p" href="projects.html">View all ${P.length} projects →</a></article>`;
+ const cards=[...st.children],cnt=document.getElementById('cnt'),btns=document.querySelectorAll('.ab');
+ const still=matchMedia('(prefers-reduced-motion: reduce)');
+ const step=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(st).columnGap||18);
+ const update=()=>{const max=st.scrollWidth-st.clientWidth;
+  btns.forEach(b=>{b.disabled=b.dataset.dir<0?st.scrollLeft<=2:st.scrollLeft>=max-2});
+  const idx=st.scrollLeft>=max-2?cards.length:Math.min(cards.length,Math.round(st.scrollLeft/step())+1);
+  if(cnt)cnt.textContent=max>2?`${idx} / ${cards.length}`:''};
+ btns.forEach(b=>b.addEventListener('click',()=>st.scrollBy({left:b.dataset.dir*step(),behavior:still.matches?'auto':'smooth'})));
+ let raf;st.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update)},{passive:true});
+ addEventListener('resize',update);update();
+}
+// Skills: static lists of logo chips (icons come from icons.js, only loaded on the home page).
+const sk=document.getElementById('sk');
+if(sk&&window.ICONS){
+ const S=[['Languages',[['Python','python'],['SQL','sql'],['JavaScript','javascript']]],
+ ['Databases',[['PostgreSQL','postgresql'],['SQL Server','sqlserver'],['MySQL','mysql'],['MongoDB','mongodb']]],
+ ['Frameworks & Libraries',[['Pandas','pandas'],['Seaborn','seaborn'],['Scikit-learn','sklearn'],['BeautifulSoup','soup'],['Requests','requests'],['FastAPI','fastapi'],['PySpark','spark']]],
+ ['Data Engineering',[['ETL','etl'],['Data Cleaning & EDA','clean'],['Data Modeling','model'],['Star Schema','star'],['Medallion Architecture','medallion']]],
+ ['Data Visualization & BI',[['Power BI (DAX)','powerbi'],['Tableau','tableau'],['Excel','excel']]],
+ ['APIs & Automation',[['REST APIs','rest'],['Python Scripting','python'],['Web Scraping','scrape'],['Regex','regex']]],
+ ['Tools & Platforms',[['Docker','docker'],['Databricks','databricks'],['Supabase','supabase'],['Jupyter Notebook','jupyter'],['VS Code','vscode'],['GitHub','github']]]];
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ sk.innerHTML=S.map(([t,a])=>`<div class="sc rv"><h3>${esc(t)}</h3><ul class="chips">${a.map(([n,k])=>`<li class="si"><i><img src="${window.ICONS[k]||''}" alt="" width="17" height="17"></i>${esc(n)}</li>`).join('')}</ul></div>`).join('');
+}
 const ls=document.getElementById('list');
-if(ls)ls.innerHTML=P.map((p,i)=>`<div class="row2"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h2>${p.n}</h2><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul></div><a class="go" href="${p.u}" target="_blank" rel="noopener">GitHub ↗</a></div>`).join('');
+if(ls)ls.innerHTML=P.map((p,i)=>`<div class="row2"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h2>${p.n}</h2><div class="ps">${p.s}</div><ul class="pb">${li(p.l)}</ul></div><a class="go" href="${p.u}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>`).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
