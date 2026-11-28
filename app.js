@@ -23,9 +23,9 @@ const P=[
 {n:'Retail Sales Analysis',b:'SQL',s:'SQL Server · T-SQL · Window Functions',
  l:['Designed a retail sales database, cleaned 2,000+ transactions, and answered key business questions on revenue, customer behavior, and category performance using window functions and aggregations.'],
  t:['T-SQL','Window Functions','EDA'],u:'https://github.com/Sawrave007/SQL_RetailSales'},
-{n:'Car Price Prediction Model',b:'ML',s:'Python · Pandas · Scikit-learn · Regression',
- l:['Built regression models to predict used car prices with end-to-end preprocessing including encoding, feature selection, and evaluation using RMSE and R².'],
- t:['Python','Regression','Scikit-learn'],u:'https://github.com/Sawrave007'}];
+{n:'Car Price Category Prediction',b:'ML',s:'Python · Pandas · Scikit-learn · Classification',
+ l:['Cleaned 19,000+ used-car listings (duplicates, text mileage, invalid prices), encoded categorical features and selected the top 10 by chi-square.','Compared Decision Tree, Random Forest and KNN classifiers on three price categories; Random Forest performed best at 87% test accuracy.'],
+ t:['Python','Scikit-learn','Classification'],u:'https://github.com/Sawrave007/Car-price-prediction-ML-project'}];
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
 // Featured projects: a horizontal carousel you can swipe or scroll both ways, ending in a "view all" card.
 const st=document.getElementById('stack');
